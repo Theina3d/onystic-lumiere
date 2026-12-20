@@ -1,0 +1,162 @@
+---
+layout: base.njk
+---
+{%- macro bouton(c) %}<a href="{{ site.rdv_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--rdv">{{ c.bouton }}</a>{% endmacro %}
+    <section class="hero hero--page" style="background-image: url('{{ image_hero }}');">
+      <div class="conteneur">
+        <h1>{{ titre }}</h1>
+        <p class="slogan">{{ slogan }}</p>
+      </div>
+    </section>
+
+    {% if intro %}
+    <section class="section">
+      <div class="conteneur duo">
+        <div>
+          <h2>{{ intro.titre }}</h2>
+          {%- for p in intro.paragraphes %}
+          <p>{{ p | md | safe }}</p>
+          {%- endfor %}
+        </div>
+        {% if intro.image %}<div>
+          <img src="{{ intro.image }}" alt="{{ intro.image_alt }}" style="border-radius: var(--rayon-m); box-shadow: var(--ombre);">
+        </div>{% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if deroulement %}
+    <section class="section section--douce">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2>{{ deroulement.titre }}</h2>
+          {% if deroulement.slogan %}<p class="slogan">{{ deroulement.slogan }}</p>{% endif %}
+        </div>
+        <div class="bulle-deroulement">
+          {%- for p in deroulement.paragraphes %}
+          <p>{{ p | md | safe }}</p>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if bienfaits %}
+    <section class="section">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2>{{ bienfaits.titre }}</h2>
+          <p class="slogan">{{ bienfaits.slogan }}</p>
+        </div>
+        <div class="grille-bienfaits">
+          {%- for i in bienfaits.items %}
+          <div class="carte-bienfait">
+            <div class="carte-bienfait__cercle">{{ i.emoji }}</div>
+            <span>{{ i.texte }}</span>
+          </div>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if note %}
+    <section class="section">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2>{{ note.titre }}</h2>
+        </div>
+        <div class="bulle-deroulement" style="background: var(--blanc); border-color: var(--peche);">
+          {%- for p in note.paragraphes %}
+          <p>{{ p | md | safe }}</p>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if infos %}
+    <section class="section" style="padding-top: 0; padding-bottom: var(--espace-l);">
+      <div class="conteneur">
+        <div class="bloc-infos-importantes">
+          <details>
+            <summary>
+              <span>{{ infos.titre }}</span>
+            </summary>
+            <div class="contenu-infos-importantes">
+              <div class="liste-infos">
+                {%- for i in infos.items %}
+                <div class="ligne-info">
+                  <span class="picto">{{ i.emoji }}</span>
+                  <div>{{ i.texte | md | safe }}</div>
+                </div>
+                {%- endfor %}
+              </div>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if tarifs %}
+    <section class="section section--douce">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2>{{ tarifs.titre }}</h2>
+        </div>
+        {% set seule = (tarifs.cartes | length) == 1 %}
+        {% if not seule %}<div class="grille grille--2">{% endif %}
+        {%- for c in tarifs.cartes %}
+        <{{ 'div' if seule else 'article' }} class="carte{{ '' if c.image else ' tarif' }}"{% if seule %} style="max-width: 580px; margin-inline: auto;"{% endif %}>
+          {% if c.image %}<img src="{{ c.image }}" alt="{{ c.image_alt }}" class="carte__image--carre">{% endif %}
+          <div class="carte__contenu">
+            {% if c.etiquette %}<span class="etiquette">{{ c.etiquette }}</span>{% endif %}
+            <h3>{{ c.titre }}</h3>
+            {% if c.description %}<p>{{ c.description | md | safe }}</p>{% endif %}
+            <p class="tarif__prix{{ ' mt-s' if c.description }}">{{ c.prix }}</p>
+            {% if c.duree %}<span class="tarif__duree">⏱️ {{ c.duree }}</span>{% endif %}
+            {% if c.liste and c.liste.length %}<ul style="text-align: left; margin-top: var(--espace-s);">
+              {%- for li in c.liste %}
+              <li>{{ li | md | safe }}</li>
+              {%- endfor %}
+            </ul>{% endif %}
+            {{ bouton(c) }}
+          </div>
+        </{{ 'div' if seule else 'article' }}>
+        {%- endfor %}
+        {% if not seule %}</div>{% endif %}
+      </div>
+    </section>
+    {% endif %}
+
+    {% if avis %}
+    <section id="avis" class="section section--douce">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2>{{ avis.titre }}</h2>
+          <p class="slogan">{{ avis.slogan }}</p>
+        </div>
+        <div class="carrousel-defilement" id="carrouselAvis" data-service="{{ avis.service }}">
+        </div>
+        <div class="commandes-carrousel">
+          <button class="btn-fleche" id="btnGauche" aria-label="Avis précédent">←</button>
+          <button class="btn-fleche" id="btnDroite" aria-label="Avis suivant">→</button>
+        </div>
+        <div class="mt-l centre">
+          <a href="{{ site.avis_form_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--rdv">Laisser un avis</a>
+        </div>
+      </div>
+    </section>
+    {% endif %}
+
+    {% if cta %}
+    <section class="section section--sombre bandeau-rdv">
+      <div class="conteneur centre">
+        <h2>{{ cta.texte }}</h2>
+        <div class="mt-m">
+          <a class="btn btn--rdv" href="{{ site.rdv_url }}" target="_blank" rel="noopener noreferrer">{{ cta.bouton }}</a>
+        </div>
+      </div>
+    </section>
+    {% endif %}

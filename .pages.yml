@@ -1,0 +1,214 @@
+# Configuration de Pages CMS : ce que Marine peut modifier depuis son espace.
+media:
+  input: src/images
+  output: images
+
+content:
+  # ------------------------------------------------------------------
+  - name: accueil
+    label: Page d'accueil
+    type: file
+    path: src/_data/accueil.json
+    format: json
+    fields:
+      - { name: title, label: "Titre de l'onglet du navigateur", type: string }
+      - { name: description, label: "Description pour Google (150 à 160 caractères)", type: text }
+      - name: hero
+        label: Bannière d'accueil
+        type: object
+        fields:
+          - { name: image, label: Image de fond, type: image }
+          - { name: logo, label: Logo, type: image }
+          - { name: logo_alt, label: Description du logo, type: string }
+          - { name: titre, label: Titre, type: string }
+          - { name: slogan, label: Slogan, type: string }
+          - { name: bouton, label: Texte du bouton, type: string }
+      - name: prestations
+        label: Mes prestations (cartes)
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: slogan, label: Sous-titre, type: string }
+          - name: cartes
+            label: Cartes
+            type: object
+            list: true
+            fields:
+              - { name: image, label: Photo, type: image }
+              - { name: image_alt, label: Description de la photo, type: string }
+              - { name: etiquette, label: Petite étiquette, type: string }
+              - { name: titre, label: Titre, type: string }
+              - { name: texte, label: Texte, type: text }
+              - { name: lien, label: "Page du service (ne pas modifier)", type: string }
+              - { name: bouton, label: Texte du bouton, type: string }
+      - name: apropos
+        label: Qui je suis
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: image, label: Photo, type: image }
+          - { name: image_alt, label: Description de la photo, type: string }
+          - { name: citation, label: Citation, type: text }
+          - { name: signature, label: Signature, type: text }
+          - { name: avertissement, label: Note sur les pratiques, type: text }
+          - { name: paragraphes, label: Paragraphes (colonne de droite), type: text, list: true }
+          - { name: paragraphes_fin, label: Paragraphes (en bas), type: text, list: true }
+          - { name: bouton, label: Texte du bouton, type: string }
+      - name: avis
+        label: Titre de la section avis
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: slogan, label: Sous-titre, type: string }
+      - name: faq
+        label: Foire aux questions
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: slogan, label: Sous-titre, type: string }
+          - name: questions
+            label: Questions
+            type: object
+            list: true
+            fields:
+              - { name: question, label: Question, type: string }
+              - { name: reponse, label: "Réponse (une ligne vide = nouveau paragraphe)", type: text }
+              - { name: bouton_contact, label: "Afficher un bouton « Me contacter »", type: boolean }
+      - name: contact
+        label: Contact
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: accroche, label: Phrase d'accroche, type: string }
+          - { name: description, label: Description, type: text }
+          - name: valeurs
+            label: Les 4 valeurs
+            type: object
+            list: true
+            fields:
+              - { name: emoji, label: Symbole, type: string }
+              - { name: texte, label: Mot, type: string }
+          - { name: formulaire_titre, label: Titre du formulaire, type: string }
+          - { name: message_fin, label: Phrase de fin, type: string }
+
+  # ------------------------------------------------------------------
+  - name: services
+    label: Pages de services
+    type: collection
+    path: src/services
+    exclude: [services.json]
+    fields:
+      - { name: permalink, type: string, hidden: true }
+      - { name: ordre, type: number, hidden: true }
+      - { name: nav_label, label: "Nom dans le menu", type: string }
+      - { name: title, label: "Titre de l'onglet du navigateur", type: string }
+      - { name: description, label: "Description pour Google (150 à 160 caractères)", type: text }
+      - { name: titre, label: "Titre de la page", type: string }
+      - { name: slogan, label: Slogan, type: text }
+      - { name: image_hero, label: Image de fond, type: image }
+      - name: intro
+        label: Présentation
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: paragraphes, label: "Paragraphes (**gras** et *italique* possibles)", type: text, list: true }
+          - { name: image, label: Photo, type: image }
+          - { name: image_alt, label: Description de la photo, type: string }
+      - name: deroulement
+        label: Déroulement d'une séance
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: slogan, label: Sous-titre, type: string }
+          - { name: paragraphes, label: Paragraphes, type: text, list: true }
+      - name: bienfaits
+        label: Ce que cela peut apporter
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: slogan, label: Sous-titre, type: string }
+          - name: items
+            label: Bienfaits
+            type: object
+            list: true
+            fields:
+              - { name: emoji, label: Symbole, type: string }
+              - { name: texte, label: Texte, type: string }
+      - name: note
+        label: Information importante (optionnel)
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: paragraphes, label: Paragraphes, type: text, list: true }
+      - name: infos
+        label: Informations importantes avant une séance
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - name: items
+            label: Informations
+            type: object
+            list: true
+            fields:
+              - { name: emoji, label: Symbole, type: string }
+              - { name: texte, label: Texte, type: text }
+      - name: tarifs
+        label: Tarifs
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - name: cartes
+            label: Formules
+            type: object
+            list: true
+            fields:
+              - { name: etiquette, label: Petite étiquette, type: string }
+              - { name: titre, label: Nom de la formule, type: string }
+              - { name: description, label: Description (optionnel), type: text }
+              - { name: prix, label: Prix, type: string }
+              - { name: duree, label: Durée (optionnel), type: string }
+              - { name: liste, label: Ce qui est inclus, type: string, list: true }
+              - { name: image, label: Photo (optionnel), type: image }
+              - { name: image_alt, label: Description de la photo, type: string }
+              - { name: bouton, label: Texte du bouton, type: string }
+      - name: avis
+        label: Section avis
+        type: object
+        fields:
+          - { name: titre, label: Titre, type: string }
+          - { name: slogan, label: Sous-titre, type: string }
+          - { name: service, label: "Nom de la prestation dans la feuille d'avis (ne pas modifier)", type: string }
+      - name: cta
+        label: Bandeau de fin de page
+        type: object
+        fields:
+          - { name: texte, label: Phrase, type: text }
+          - { name: bouton, label: Texte du bouton, type: string }
+
+  # ------------------------------------------------------------------
+  - name: reglages
+    label: Réglages du site
+    type: file
+    path: src/_data/site.json
+    format: json
+    fields:
+      - { name: nom, label: Nom du site, type: string }
+      - { name: rdv_url, label: Lien de prise de rendez-vous (agenda), type: string }
+      - { name: avis_form_url, label: Lien du formulaire d'avis, type: string }
+      - { name: email, label: Adresse e-mail, type: string }
+      - { name: web3forms_cle, label: "Clé du formulaire de contact (Web3Forms)", type: string }
+      - name: pied
+        label: Pied de page
+        type: object
+        fields:
+          - { name: slogan, label: Slogan, type: string }
+          - { name: presentation, label: Présentation, type: text }
+          - { name: copyright, label: Mention de droits, type: string }
+      - name: reseaux
+        label: Réseaux sociaux
+        type: object
+        list: true
+        fields:
+          - { name: type, label: "Réseau (instagram, facebook ou tiktok)", type: string }
+          - { name: url, label: Adresse du profil, type: string }
+          - { name: texte, label: Texte affiché, type: string }

@@ -1,0 +1,153 @@
+{
+  "title": "Onystic Lumière – Accompagnement doux pour le cœur et l'âme",
+  "description": "Marine vous accompagne à distance : communication animale, bébés et enfants, défunts, soins énergétiques et cartomancie. Un accompagnement doux et bienveillant.",
+  "hero": {
+    "image": "images/photop.png",
+    "logo": "images/logo.png",
+    "logo_alt": "Logo Onystic Lumière",
+    "titre": "Onystic Lumière",
+    "slogan": "« Un accompagnement doux pour le cœur et l'âme »",
+    "bouton": "Prendre rendez-vous"
+  },
+  "prestations": {
+    "titre": "Mes Prestations",
+    "slogan": "Des accompagnements intuitifs et personnalisés à distance",
+    "cartes": [
+      {
+        "image": "images/CAChien.png",
+        "image_alt": "Communication Animale",
+        "etiquette": "Connexion & Écoute",
+        "titre": "Communication Animale",
+        "texte": "Permettre une meilleure compréhension entre vous et votre animal dans un échange guidé par la bienveillance.",
+        "lien": "communication-animale.html",
+        "bouton": "Découvrir le service"
+      },
+      {
+        "image": "images/CBPres.png",
+        "image_alt": "Communication Bébés & Enfants",
+        "etiquette": "Nouveau-nés & Grossesse",
+        "titre": "Communication Bébés",
+        "texte": "Un espace de connexion pour accueillir les ressentis et messages de votre enfant, même avant les mots.",
+        "lien": "communication-bebe.html",
+        "bouton": "Découvrir le service"
+      },
+      {
+        "image": "images/CD1.png",
+        "image_alt": "Communication avec les Défunts",
+        "etiquette": "Recueillement & Apaisement",
+        "titre": "Communication Défunts",
+        "texte": "Offrir un temps de connexion, d'écoute et de douceur avec un être cher qui vous manque.",
+        "lien": "communication-defunts.html",
+        "bouton": "Découvrir le service"
+      },
+      {
+        "image": "images/SEH.png",
+        "image_alt": "Soins Énergétiques",
+        "etiquette": "Harmonie & Apaisement",
+        "titre": "Soin Énergétique",
+        "texte": "Une parenthèse de douceur pour libérer les tensions et retrouver une énergie plus apaisée.",
+        "lien": "soins-energetiques.html",
+        "bouton": "Découvrir le service"
+      },
+      {
+        "image": "images/CTirage.png",
+        "image_alt": "Cartomancie & Guidance",
+        "etiquette": "Guidance & Clarté",
+        "titre": "Cartomancie",
+        "texte": "Un éclairage bienveillant pour vous guider avec douceur dans les périodes de questionnement.",
+        "lien": "cartomancie.html",
+        "bouton": "Découvrir le service"
+      }
+    ]
+  },
+  "apropos": {
+    "titre": "Qui je suis",
+    "image": "images/photop.png",
+    "image_alt": "Marine avec son chien - Onystic Lumière",
+    "citation": "« Les animaux nous offrent ce que le cœur humain cherche parfois à retrouver. »",
+    "signature": "Avec respect, douceur et amour du vivant,\n**— Marine**",
+    "avertissement": "Toutes mes pratiques reposent sur mes intuitions, mes ressentis et mes perceptions. Elles ne constituent ni des vérités absolues, ni des garanties de résultat, et chacun reste libre d’accueillir les éléments transmis selon son propre discernement.",
+    "paragraphes": [
+      "Depuis toujours, je suis profondément sensible aux liens qui nous unissent aux autres, à nos émotions et à tout ce qui peut parfois se ressentir au-delà des mots.",
+      "J’ai créé Onystic Lumière avec l’envie profonde d’offrir un espace d’écoute, de connexion et de compréhension, où chacun peut prendre le temps de se reconnecter à soi et aux êtres qui occupent une place importante dans sa vie.",
+      "Après une formation de 9 mois en communication animale et soins énergétiques holistiques, j’ai choisi de mettre ma sensibilité, mes ressentis et mes connaissances au service d’un accompagnement doux, respectueux et bienveillant.",
+      "Aujourd’hui, je vous accompagne à travers différentes pratiques : communication intuitive avec les animaux, les bébés, les futurs bébés et les jeunes enfants, communication avec les défunts, soins énergétiques holistiques et cartomancie.",
+      "Chacune de ces pratiques est proposée comme un espace d’écoute et de connexion, permettant d’accueillir les ressentis, les émotions et les messages qui peuvent se présenter, toujours dans le respect de chacun et de son propre chemin."
+    ],
+    "paragraphes_fin": [
+      "Onystic Lumière est avant tout un lieu où l’on peut ralentir, écouter autrement et porter un regard différent sur soi, sur ses relations et sur les êtres qui nous entourent.",
+      "Mon souhait est de vous accompagner avec douceur et bienveillance, que vous cherchiez à mieux comprendre votre compagnon, à créer une connexion différente avec votre enfant, à traverser un deuil, à retrouver davantage d’équilibre grâce aux soins énergétiques ou simplement à vous offrir un moment de réflexion à travers les cartes."
+    ],
+    "bouton": "Me contacter"
+  },
+  "avis": {
+    "titre": "Avis & Témoignages",
+    "slogan": "Vos retours sont précieux et témoignent des belles transformations vécues."
+  },
+  "faq": {
+    "titre": "Foire Aux Questions",
+    "slogan": "« Retrouver des réponses claires et bienveillantes pour vous guider. »",
+    "questions": [
+      {
+        "question": "Qu'est-ce que la communication intuitive et à qui s'adresse-t-elle ?",
+        "reponse": "La communication intuitive est une approche qui permet d'entrer en connexion avec les ressentis, les émotions et les messages d'un être, au-delà de la communication verbale.\n\nJe propose des communications intuitives avec les animaux, les enfants et les défunts, dans une démarche d'écoute, de bienveillance et de respect.",
+        "bouton_contact": false
+      },
+      {
+        "question": "Comment se déroule une communication intuitive avec un animal, un enfant ou un défunt ?",
+        "reponse": "Avant la séance, vous me transmettez les informations nécessaires ainsi que vos questions ou intentions.\n\nJe me mets ensuite à l'écoute de ce qui se présente à moi : ressentis, émotions, images, sensations ou messages. La communication vous est ensuite restituée de manière claire et fidèle à ce qui a été perçu.\n\nChaque communication est unique et se déroule dans le respect de la personne ou de l'être concerné.",
+        "bouton_contact": false
+      },
+      {
+        "question": "Les communications intuitives peuvent-elles être réalisées à distance ?",
+        "reponse": "Oui. Les communications intuitives peuvent être réalisées entièrement à distance. La distance géographique n'est pas un obstacle à ma pratique.\n\nVous n'avez donc pas besoin de vous déplacer ni d'être présent(e) pendant la séance.",
+        "bouton_contact": false
+      },
+      {
+        "question": "Comment se déroule un soin énergétique pour un humain ou un animal ?",
+        "reponse": "Le soin commence par un échange afin de comprendre votre demande et vos besoins du moment.\n\nJe réalise ensuite le soin énergétique à distance, dans une approche globale, en travaillant notamment sur la circulation et l'équilibre énergétique. À la fin du soin, je vous transmets mes ressentis ainsi que les éléments importants perçus pendant la séance, sous forme d'un PDF personnalisé.\n\nPour les animaux, le soin énergétique est réalisé uniquement à la suite d'une communication animale, car le soin est effectué en effet miroir avec leur(s) humain(s).",
+        "bouton_contact": false
+      },
+      {
+        "question": "Que peut apporter un soin énergétique ?",
+        "reponse": "Un soin énergétique est avant tout un moment d'écoute, de détente et de reconnexion à soi. Il peut accompagner différentes périodes de vie, lorsque l'on ressent un besoin d'apaisement, de recentrage ou de retrouver un meilleur équilibre intérieur.\n\n*Note : Les soins énergétiques ne remplacent pas un suivi médical ou vétérinaire.*",
+        "bouton_contact": false
+      },
+      {
+        "question": "Comment se déroule une séance de cartomancie et quelles questions peut-on poser ?",
+        "reponse": "La séance commence par un échange autour de votre situation et de ce que vous souhaitez éclairer. Les cartes permettent d'explorer une situation, vos ressentis, les différentes possibilités et les énergies du moment.\n\nLa cartomancie n'a pas pour objectif de décider à votre place, mais de vous offrir un autre regard et des pistes de réflexion.",
+        "bouton_contact": false
+      },
+      {
+        "question": "Comment savoir quelle prestation choisir selon ma situation ?",
+        "reponse": "Chaque prestation répond à une intention différente.\n\nLa communication intuitive permet de chercher à comprendre et de recevoir des messages d’un animal, d’un enfant ou d’un défunt.\n\nLe soin énergétique s’adresse davantage à un besoin de détente, de recentrage et d’harmonisation énergétique, pour les humains comme pour les animaux.\n\nLa cartomancie permet d’apporter un éclairage sur une situation, une question ou un choix, et d’explorer différentes possibilités.\n\nSi vous hésitez entre plusieurs prestations, vous pouvez également me contacter afin que nous puissions déterminer ensemble celle qui correspond le mieux à votre demande.",
+        "bouton_contact": true
+      }
+    ]
+  },
+  "contact": {
+    "titre": "ME CONTACTER",
+    "accroche": "Prenons un moment pour échanger ♡",
+    "description": "Une question, un besoin d'accompagnement ou simplement l'envie d'échanger ?\nJe suis à votre écoute et je vous répondrai avec bienveillance dans les plus brefs délais.",
+    "valeurs": [
+      {
+        "emoji": "✉️",
+        "texte": "Écoute"
+      },
+      {
+        "emoji": "🐾",
+        "texte": "Bienveillance"
+      },
+      {
+        "emoji": "🪷",
+        "texte": "Harmonie"
+      },
+      {
+        "emoji": "🌙",
+        "texte": "Sérénité"
+      }
+    ],
+    "formulaire_titre": "Écrivez-moi",
+    "message_fin": "« Au plaisir de vous accompagner sur votre chemin d'harmonie et de connexion. »"
+  }
+}

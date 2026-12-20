@@ -1,0 +1,17 @@
+{
+  "nom": "Onystic Lumière",
+  "rdv_url": "https://calendar.google.com/calendar/appointments/schedules/AcZssZ2ub2o0OGV1jidB3kpjFoNTjhQUkhclKqII0aHMLhfxmiOOGWksGh_dpcXoUpX2D3y9U19F1DSL?gv=true",
+  "avis_form_url": "https://forms.gle/gNhPTB7aHmn2DgVs8",
+  "email": "onysticlumiere@gmail.com",
+  "web3forms_cle": "VOTRE_ACCESS_KEY_ICI",
+  "pied": {
+    "slogan": "« Nourrir le lien si précieux qui nous unit au vivant. »",
+    "presentation": "Accompagnements humains & animaux.\nConsultations à distance sur rendez-vous.",
+    "copyright": "© Onystic Lumière – Tous droits réservés | Site créé avec douceur et bienveillance"
+  },
+  "reseaux": [
+    { "type": "instagram", "url": "https://instagram.com/onystic_lumiere", "texte": "Instagram : @onystic_lumiere" },
+    { "type": "facebook", "url": "https://www.facebook.com/profile.php?id=61582229429584", "texte": "Facebook : Onystic Lumière" },
+    { "type": "tiktok", "url": "https://www.tiktok.com/@onystic_lumiere", "texte": "TikTok : @onystic_lumiere" }
+  ]
+}

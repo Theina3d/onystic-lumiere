@@ -1,0 +1,199 @@
+---
+layout: base.njk
+permalink: index.html
+section_nav: accueil
+avec_avis: true
+eleventyComputed:
+  title: "{{ accueil.title }}"
+  description: "{{ accueil.description }}"
+---
+{% set h = accueil.hero %}{% set p = accueil.prestations %}{% set a = accueil.apropos %}{% set f = accueil.faq %}{% set c = accueil.contact %}
+    <section class="hero" style="background-image: url('{{ h.image }}');">
+      <div class="conteneur">
+        <img src="{{ h.logo }}" alt="{{ h.logo_alt }}" style="max-width: 180px; margin-inline: auto; margin-bottom: var(--espace-s);">
+        <h1>{{ h.titre }}</h1>
+        <p class="slogan">{{ h.slogan }}</p>
+        <a href="{{ site.rdv_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--rdv mt-m">{{ h.bouton }}</a>
+      </div>
+    </section>
+
+    <section id="prestations" class="section">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2>{{ p.titre }}</h2>
+          <p class="slogan">{{ p.slogan }}</p>
+        </div>
+        <div class="grille">
+          {%- for carte in p.cartes %}
+          <article class="carte">
+            <img src="{{ carte.image }}" alt="{{ carte.image_alt }}" class="carte__image--carre">
+            <div class="carte__contenu">
+              <span class="etiquette">{{ carte.etiquette }}</span>
+              <h3>{{ carte.titre }}</h3>
+              <p>{{ carte.texte }}</p>
+              <a href="{{ carte.lien }}" class="btn btn--contour">{{ carte.bouton }}</a>
+            </div>
+          </article>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="apropos" class="section section--douce">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2>{{ a.titre }}</h2>
+        </div>
+        <div class="duo" style="align-items: start;">
+          <div>
+            <img src="{{ a.image }}" alt="{{ a.image_alt }}">
+            <div class="carte centre mt-s" style="padding: var(--espace-s);">
+              <p class="slogan" style="margin-bottom: var(--espace-xs);">{{ a.citation | md | safe }}</p>
+              <p style="font-style: italic; font-size: 0.95rem; margin-bottom: 0;">{{ a.signature | md | safe }}</p>
+            </div>
+            <p style="font-size: 0.9rem; font-style: italic; opacity: 0.9; border-left: 4px solid var(--olive); padding-left: 0.8rem; margin-top: var(--espace-s);">{{ a.avertissement | md | safe }}</p>
+          </div>
+          <div>
+            {%- for t in a.paragraphes %}
+            <p>{{ t | md | safe }}</p>
+            {%- endfor %}
+          </div>
+        </div>
+        <div class="colonne-centree mt-l">
+          {%- for t in a.paragraphes_fin %}
+          <p>{{ t | md | safe }}</p>
+          {%- endfor %}
+          <div class="mt-m">
+            <a href="#contact" class="btn btn--contour">{{ a.bouton }}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="avis" class="section">
+      <div class="conteneur">
+        <div class="section__entete">
+          <h2>{{ accueil.avis.titre }}</h2>
+          <p class="slogan">{{ accueil.avis.slogan }}</p>
+        </div>
+        <div class="carrousel-defilement" id="carrouselAvis" data-service="TOUS">
+        </div>
+        <div class="commandes-carrousel">
+          <button class="btn-fleche" id="btnGauche" aria-label="Avis précédent">←</button>
+          <button class="btn-fleche" id="btnDroite" aria-label="Avis suivant">→</button>
+        </div>
+        <div class="mt-l centre">
+          <a href="{{ site.avis_form_url }}" target="_blank" rel="noopener noreferrer" class="btn btn--rdv">Laisser un avis</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section section--douce">
+      <div class="conteneur colonne-centree">
+        <div class="section__entete">
+          <h2>{{ f.titre }}</h2>
+          <p class="slogan">{{ f.slogan }}</p>
+        </div>
+        <div class="faq">
+          {%- for q in f.questions %}
+          <details>
+            <summary>{{ q.question }}</summary>
+            {{ q.reponse | mdBloc | safe }}
+            {%- if q.bouton_contact %}
+            <a href="#contact" class="btn btn--contour">Me contacter</a>
+            {%- endif %}
+          </details>
+          {%- endfor %}
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-contact-duo">
+      <div class="conteneur conteneur-duo">
+        <div class="contact-gauche">
+          <h2>{{ c.titre }}</h2>
+          <p class="slogan-script">{{ c.accroche }}</p>
+          <p class="description-contact">{{ c.description | md | safe }}</p>
+          <div class="icones-valeurs">
+            {%- for v in c.valeurs %}
+            <div class="item-valeur">
+              <div class="cercle-icone" aria-hidden="true">{{ v.emoji }}</div>
+              <span>{{ v.texte }}</span>
+            </div>
+            {%- endfor %}
+          </div>
+        </div>
+
+        <div class="contact-droite">
+          <h3>{{ c.formulaire_titre }}</h3>
+          <form id="formulaireContact" action="https://api.web3forms.com/submit" method="POST" class="formulaire-elegant">
+            <input type="hidden" name="access_key" value="{{ site.web3forms_cle }}">
+            <input type="hidden" name="subject" value="Nouveau message - {{ site.nom }}">
+            <input type="checkbox" name="botcheck" style="display:none;">
+            <div class="grille-champs-2">
+              <div class="champ-icone">
+                <span class="icone-champ" aria-hidden="true">👤</span>
+                <input type="text" name="nom" required placeholder="Nom / Prénom" aria-label="Nom et prénom">
+              </div>
+              <div class="champ-icone">
+                <span class="icone-champ" aria-hidden="true">✉️</span>
+                <input type="email" name="email" required placeholder="Adresse e-mail" aria-label="Adresse e-mail">
+              </div>
+            </div>
+            <div class="champ-icone">
+              <span class="icone-champ" aria-hidden="true">🌿</span>
+              <select name="service" required aria-label="Sujet de votre demande">
+                <option value="" disabled selected>Sujet de votre demande...</option>
+                {%- for s in collections.services %}
+                <option value="{{ s.data.nav_label }}">{{ s.data.nav_label }}</option>
+                {%- endfor %}
+                <option value="Autre demande">Autre demande</option>
+              </select>
+            </div>
+            <div class="champ-icone">
+              <span class="icone-champ" aria-hidden="true">✏️</span>
+              <textarea name="message" required placeholder="Votre message..." aria-label="Votre message"></textarea>
+            </div>
+            <button type="submit" class="btn btn--rdv mt-s" style="width: 100%;">
+              Envoyer mon message ♡
+            </button>
+            <p id="erreurFormulaire" role="alert" hidden style="margin-top: 0.8rem; color: #a33; font-size: 1rem;"></p>
+            <p style="font-size: 0.85rem; opacity: 0.85; margin-top: 0.8rem;">En envoyant ce message, vous acceptez que vos données soient utilisées pour répondre à votre demande (<a href="mentions-legales.html#confidentialite">politique de confidentialité</a>).</p>
+          </form>
+          <p class="message-fin-form">{{ c.message_fin }}</p>
+        </div>
+      </div>
+    </section>
+
+  <script>
+    const formulaire = document.getElementById('formulaireContact');
+    if (formulaire) {
+      formulaire.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const bouton = formulaire.querySelector('button[type="submit"]');
+        const erreur = document.getElementById('erreurFormulaire');
+        const texteBouton = bouton.textContent;
+        erreur.hidden = true;
+        bouton.disabled = true;
+        bouton.textContent = 'Envoi en cours…';
+        try {
+          const reponse = await fetch(formulaire.action, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json' },
+            body: new FormData(formulaire)
+          });
+          const donnees = await reponse.json();
+          if (donnees.success) {
+            window.location.href = 'merci.html';
+            return;
+          }
+          throw new Error(donnees.message || 'Erreur');
+        } catch (err) {
+          erreur.textContent = 'Votre message n’a pas pu être envoyé. Vous pouvez m’écrire directement à {{ site.email }}.';
+          erreur.hidden = false;
+          bouton.disabled = false;
+          bouton.textContent = texteBouton;
+        }
+      });
+    }
+  </script>
